@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clipfetch"
+version = "1.0.0"
+description = "Video (MP4) and audio (MP3) downloader powered by yt-dlp and ffmpeg."
+requires-python = ">=3.10"
+dependencies = [
+    "yt-dlp>=2024.1.0",
+    "fastapi>=0.110.0",
+    "uvicorn>=0.27.0",
+    "customtkinter>=5.2.0",
+]
+
+[project.scripts]
+clipfetch = "clipfetch.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["clipfetch*"]
+
+[tool.setuptools.package-data]
+clipfetch = ["static/*"]
